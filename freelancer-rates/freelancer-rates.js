@@ -19,6 +19,8 @@
 //
 // Get those rates calculated!
 
+const WORKING_HOURS = 8;
+
 /**
  * The day rate, given a rate per hour
  *
@@ -26,7 +28,8 @@
  * @returns {number} the rate per day
  */
 export function dayRate(ratePerHour) {
-    throw new Error('Remove this line and implement the function');
+    // throw new Error('Remove this line and implement the function');
+    return ratePerHour * WORKING_HOURS;
 }
 
 /**
@@ -37,9 +40,11 @@ export function dayRate(ratePerHour) {
  * @returns {number} the number of days
  */
 export function daysInBudget(budget, ratePerHour) {
-    throw new Error('Remove this line and implement the function');
+    // throw new Error('Remove this line and implement the function');
+    return Math.floor(budget / dayRate(ratePerHour));
 }
 
+const WORKING_DAYS_EVERY_MONTH = 22;
 /**
  * Calculates the discounted rate for large projects, rounded up
  *
@@ -49,5 +54,20 @@ export function daysInBudget(budget, ratePerHour) {
  * @returns {number} the rounded up discounted rate
  */
 export function priceWithMonthlyDiscount(ratePerHour, numDays, discount) {
-    throw new Error('Remove this line and implement the function');
+    // throw new Error('Remove this line and implement the function');
+    const fullMonthDays = WORKING_DAYS_EVERY_MONTH * Math.floor(numDays / WORKING_DAYS_EVERY_MONTH);
+    const remainingDays = numDays % WORKING_DAYS_EVERY_MONTH;
+    const dailyRate = dayRate(ratePerHour);
+    const discountedRate = applyDiscount(dailyRate * fullMonthDays, discount);
+
+    return Math.ceil(discountedRate + dailyRate * remainingDays);
+}
+
+/**
+ * @param {number} normalPrice
+ * @param {number} discount
+ * @returns {number} discounted price
+ */
+function applyDiscount(normalPrice, discount) {
+    return normalPrice * (1 - discount);
 }
