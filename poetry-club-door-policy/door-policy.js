@@ -40,7 +40,7 @@ export function frontDoorResponse(line) {
  */
 export function frontDoorPassword(word) {
     // throw new Error('Remove this line and implement the function');
-    return word[0].toUpperCase() + word.slice(1).toLowerCase();
+    return frontDoorResponse(word).toUpperCase() + word.slice(1).toLowerCase();
 }
 
 /**
